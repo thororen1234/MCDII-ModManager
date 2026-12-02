@@ -7,6 +7,9 @@ import { setupConfigEvents, detectGame } from './js/settings.js';
 import { setupIntroEvents, refreshIntroStatus } from './js/intro.js';
 
 async function init() {
+  document.addEventListener('contextmenu', e => {
+    if (!e.target.closest('input[type="text"], textarea')) e.preventDefault();
+  });
   await setupWindowControls();
   await loadConfig();
 
