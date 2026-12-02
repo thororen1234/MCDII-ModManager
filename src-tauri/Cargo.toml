@@ -1,6 +1,6 @@
 [package]
 name = "mcdii-modmanager"
-version = "1.0.8"
+version = "1.0.9"
 description = "A Mod Manager for Minecraft Dungeons II"
 authors = ["thororen1234"]
 edition = "2021"
@@ -20,13 +20,13 @@ tauri-plugin-dialog = "2"
 tauri-plugin-updater = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-zip = "2"
+zip = "9"
 walkdir = "2"
 open = "5"
-dirs = "5"
+dirs = "7"
 # Same HTTP client and TLS setup as tauri-plugin-updater, so nothing new is compiled in.
 reqwest = { version = "0.13", default-features = false, features = ["json", "rustls-no-provider"] }
 rustls = { version = "0.23", default-features = false, features = ["ring"] }
 
 [target.'cfg(windows)'.dependencies]
-winreg = "0.55"
+winreg = "0.56"

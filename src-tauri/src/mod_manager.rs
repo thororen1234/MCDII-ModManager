@@ -297,7 +297,7 @@ fn loader_files_from_zip(bytes: &[u8]) -> Result<Vec<(String, Vec<u8>)>, String>
     for i in 0..archive.len() {
         let mut f = archive.by_index(i).map_err(|e| e.to_string())?;
         // Zips made by Windows PowerShell use backslashes.
-        let name = f.name().replace('\\', "/");
+        let name = f.name().map_err(|e| e.to_string())?.replace('\\', "/");
         let base = name.rsplit('/').next().unwrap_or_default().to_string();
         if f.is_file() && wanted.iter().any(|w| w.eq_ignore_ascii_case(&base)) {
             let mut data = vec![];
